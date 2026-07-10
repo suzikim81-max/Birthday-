@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Сюрприз для любимого ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #0b0b1a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        /* главный контейнер — как телефон */
+        .phone-frame {
+            max-width: 400px;
+            width: 100%;
+            background: transparent;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -8px rgba(0,0,0,0.8), 0 0 0 2px rgba(255, 215, 215, 0.1);
+        }
+
+        .slides-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            background: radial-gradient(circle at 30% 40%, #14142e, #03030a);
+            overflow: hidden;
+            border-radius: 40px;
+            box-shadow: inset 0 0 80px rgba(90, 50, 200, 0.2);
+        }
+
+        /* звёздный фон (мерцание) */
+        .stars-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(2px 2px at 15px 60px, #ffffffaa, transparent),
+                radial-gradient(2px 2px at 72px 340px, #ffd6e0, transparent),
+                radial-gradient(3px 3px at 280px 120px, #ffe5b4, transparent),
+                radial-gradient(1px 1px at 50px 500px, #b4d0ff, transparent),
+                radial-gradient(2px 2px at 330px 600px, #f0b0ff, transparent),
+                radial-gradient(1px 1px at 100px 200px, #ffffff, transparent),
+                radial-gradient(2px 2px at 200px 700px, #ffb3c6, transparent),
+                radial-gradient(1px 1px at 350px 400px, #b4d0ff, transparent),
+                radial-gradient(2px 2px at 40px 800px, #ffffffcc, transparent);
+            background-size: 400px 800px;
+            background-repeat: no-repeat;
+            animation: twinkle 3s infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* слайды */
+        .slide {
+            position: absolute;
+            inset: 0;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            z-index: 2;
+            opacity: 0;
+            transform: scale(0.96) translateY(12px);
+            transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            pointer-events: none;
+            backdrop-filter: blur(2px);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* стеклянные карточки */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border-radius: 40px;
+            padding: 28px 20px;
+            width: 100%;
+            max-width: 330px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.6), 0 0 0 1px rgba(255, 180, 200, 0.05);
+            transition: all 0.2s;
+        }
+
+        .glass-card.big {
+            padding: 32px 20px;
+        }
+
+        h2, h3 {
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        }
+
+        .title-heart {
+            color: #ff8a9b;
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+        }
+
+        .sub-text {
+            color: #d9d0ff;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 12px 0;
+            font-weight: 300;
+        }
+
+        .timer-big {
+            font-size: 2.6rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 0;
+            border-radius: 60px;
+            letter-spacing: 4px;
+            color: #ffe3b0;
+            text-shadow: 0 0 20px #ff9faa60;
+            margin: 8px 0 10px;
+        }
+
+        .btn {
+            background: rgba(255, 120, 150, 0.2);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 200, 220, 0.3);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            width: 100%;
+            max-width: 260px;
+            margin: 18px auto 6px;
+            transition: all 0.25s;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(255, 70, 120, 0.15);
+            letter-spacing: 0.8px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.94);
+            background: rgba(255, 100, 140, 0.35);
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, rgba(255, 90, 130, 0.4), rgba(200, 70, 200, 0.2));
+            border-color: #ff8aac;
+        }
+
+        .choice-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            margin: 16px 0 8px;
+        }
+
+        .choice-item {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(6px);
+            padding: 12px 12px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 150, 200, 0.1);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+            color: #f0eaff;
+            font-weight: 300;
+        }
+
+        .choice-item.selected {
+            background: rgba(255, 100, 150, 0.25);
+            border-color: #ff8a9b;
+            box-shadow: 0 0 20px #ff5f7f30;
+        }
+
+        .choice-item span {
+            font-size: 1.4rem;
+        }
+
+        .final-hearts {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .heart-fly {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatUp 3.5s ease-in forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(20px) scale(0.6); }
+            20% { opacity: 1; }
+            90% { opacity: 0.8; }
+            100% { opacity: 0; transform: translateY(-300px) scale(1.4) rotate(20deg); }
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            animation: confettiFall 2.8s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { opacity: 1; transform: translateY(-40px) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(500px) rotate(720deg); }
+        }
+
+        .love-text {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff7a9e, #ffb3c6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px #ff4d6d;
+            animation: popLove 0.8s ease;
+            margin-top: 10px;
+        }
+
+        @keyframes popLove {
+            0% { transform: scale(0.2); opacity: 0; }
+            70% { transform: scale(1.3); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 200px;
+            aspect-ratio: 1/1;
+            border-radius: 40px;
+            background: linear-gradient(145deg, #2f1a3a, #1a1030);
+            margin: 0 auto 12px;
+            border: 2px solid rgba(255, 215, 215, 0.15);
+            box-shadow: 0 12px 30px #00000055;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #ffb3c6;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><circle cx="50" cy="45" r="22" fill="%23ffb3c6" opacity="0.2"/><circle cx="40" cy="38" r="5" fill="%23fff5f5"/><circle cx="60" cy="38" r="5" fill="%23fff5f5"/><path d="M40 58 Q50 70, 60 58" stroke="%23ff8a9b" stroke-width="4" fill="none"/></svg>');
+            background-size: 80%;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .footer-note {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            opacity: 0.3;
+            letter-spacing: 1px;
+        }
+
+        /* адаптив */
+        @media (max-width: 420px) {
+            .slide { padding: 16px; }
+            .glass-card { padding: 20px 14px; }
+            .timer-big { font-size: 2.2rem; }
+            .btn { font-size: 1rem; padding: 14px 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="phone-frame">
+    <div class="slides-container" id="app">
+        <div class="stars-bg"></div>
+
+        <!-- Слайд 1 -->
+        <div class="slide active" id="slide1">
+            <div class="glass-card big" style="max-width: 300px;">
+                <div class="image-placeholder"></div>
+                <div style="font-size: 1.4rem; color: #ffb3c6;">Для моего любимого ❤️</div>
+                <div class="timer-big" id="countdownDisplay">--:--:--</div>
+                <div class="sub-text" style="font-size: 0.9rem;">Совсем скоро наступит твой День рождения…<br>И я приготовила для тебя небольшой сюрприз.</div>
+                <button class="btn btn-primary" onclick="goSlide(2)">❤️ Открыть сюрприз</button>
+            </div>
+        </div>
+
+        <!-- Слайд 2 выбор -->
+        <div class="slide" id="slide2">
+            <div class="glass-card" style="max-width: 320px;">
+                <div style="font-size: 1.5rem; margin-bottom: 6px;">🎉 Выбирай наше приключение 😏</div>
+                <div class="choice-grid">
+                    <div class="choice-item" data-choice="shashlik" onclick="selectChoice('shashlik')">
+                        <span>🍖</span> Шашлыки <span style="margin-left:auto;">🔥</span>
+                    </div>
+                    <div class="choice-item" data-choice="cyber" onclick="selectChoice('cyber')">
+                        <span>🎮</span> CyberТочка <span style="margin-left:auto;">😂</span>
+                    </div>
+                </div>
+                <div style="margin: 12px 0 4px; font-size: 0.8rem; opacity: 0.5;">❤️ Только ты и я</div>
+                <button class="btn btn-primary" id="choiceConfirmBtn" disabled style="opacity:0.5;" onclick="confirmChoice()">❤️ Хочу именно так</button>
+                <div style="margin-top: 6px; font-size: 0.7rem; opacity: 0.3;">или</div>
+                <button class="btn" style="background:rgba(100,200,255,0.1);" onclick="goSlide(4)">🎮 Погнали!</button>
+            </div>
+        </div>
+
+        <!-- Слайд 3 Шашлыки -->
+        <div class="slide" id="slide3">
+            <div class="glass-card big">
+                <div style="font-size: 2.4rem;">🍖❤️</div>
+                <div style="font-size: 1.3rem; margin: 10px 0;">Мне кажется…</div>
+                <div style="font-size: 1.0rem; line-height: 1.7; color: #e6dfff;">
+                    🔥 Горячие шашлыки.<br>🌊 Шум реки.<br>📵 Телефоны отдыхают.<br>🤍 Только мы.
+                </div>
+                <div style="margin: 14px 0 6px; font-style: italic; color: #ffb3c6;">И много счастливых моментов, которые останутся только нашими.</div>
+                <button class="btn" onclick="goSlide(5)">➡️ Продолжить</button>
+            </div>
+        </div>
+
+        <!-- Слайд 4 CyberТочка -->
+        <div class="slide" id="slide4">
+            <div class="glass-card big">
+                <div style="font-size: 2.8rem;">🎮</div>
+                <div style="font-size: 1.4rem; margin: 8px 0;">Отличный выбор!</div>
+                <div style="color:#c9d4ff; line-height:1.6;">Тогда готовься…<br>Я постараюсь выиграть тебя хотя бы в одной игре. 😄<br><br>Но самое главное — провести этот день рядом с тобой. ❤️</div>
+                <button class="btn" onclick="goSlide(5)">➡️ Продолжить</button>
+            </div>
+        </div>
+
+        <!-- Слайд 5 Финал -->
+        <div class="slide" id="slide5">
+            <div class="glass-card big" style="max-width: 320px;">
+                <div class="image-placeholder" style="max-width:140px;"></div>
+                <div style="font-size: 1.4rem; margin: 4px 0;">❤️ Тогда договорились!</div>
+                <div style="font-size: 1.8rem; font-weight: 300; letter-spacing: 2px; color: #ffb3c6;">📅 13 июля</div>
+                <div style="font-size: 0.95rem; line-height: 1.6; margin: 12px 0; color: #ddd0ff;">Я уже очень жду этот день.<br>Хочу, чтобы он был наполнен улыбками, смехом и нашими маленькими счастливыми моментами.</div>
+                <div style="font-size: 1rem; color:#ffa5b9;">Спасибо, что ты есть у меня. ❤️</div>
+                <button class="btn btn-primary" id="finalBtn" onclick="finalCelebration()">💖 До встречи, любимый!</button>
+            </div>
+        </div>
+
+        <!-- контейнер для анимаций -->
+        <div class="final-hearts" id="animationContainer"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- состояние ----------
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    let selectedChoice = null;
+
+    function goSlide(num) {
+        slides.forEach((s, i) => s.classList.toggle('active', i === num-1));
+        currentSlide = num;
+        // если финал, то возможно чистим анимации
+        if (num === 5) document.getElementById('animationContainer').innerHTML = '';
+    }
+
+    // выбор
+    function selectChoice(type) {
+        selectedChoice = type;
+        document.querySelectorAll('.choice-item').forEach(el => el.classList.remove('selected'));
+        document.querySelector(`.choice-item[data-choice="${type}"]`)?.classList.add('selected');
+        const btn = document.getElementById('choiceConfirmBtn');
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.innerText = type === 'shashlik' ? '❤️ Хочу шашлыки!' : '🎮 Хочу CyberТочку!';
+    }
+
+    function confirmChoice() {
+        if (selectedChoice === 'shashlik') goSlide(3);
+        else if (selectedChoice === 'cyber') goSlide(4);
+        else alert('Выбери вариант ❤️');
+    }
+
+    // обратный отсчёт до 13 июля 2026 00:00
+    function updateCountdown() {
+        const target = new Date('2026-07-13T00:00:00').getTime();
+        const now = Date.now();
+        let diff = target - now;
+        if (diff < 0) diff = 0;
+        const d = Math.floor(diff / 86400000);
+        const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0');
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+        document.getElementById('countdownDisplay').innerText = `${d}д ${h}:${m}:${s}`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // финальная анимация: конфетти, сердечки, текст
+    function finalCelebration() {
+        const container = document.getElementById('animationContainer');
+        container.innerHTML = '';
+        // сердечки
+        const emojis = ['❤️', '💖', '💗', '❤️‍🔥', '💘'];
+        for (let i = 0; i < 28; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-fly';
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 90 + 5 + '%';
+            heart.style.top = Math.random() * 60 + 10 + '%';
+            heart.style.fontSize = (1.4 + Math.random() * 2.2) + 'rem';
+            heart.style.animationDuration = (2.4 + Math.random() * 2) + 's';
+            heart.style.animationDelay = (Math.random() * 1.8) + 's';
+            container.appendChild(heart);
+        }
+        // конфетти
+        const colors = ['#ff6b8a', '#ffb3c6', '#ffd966', '#b5b9ff', '#ff8a9b', '#ffb347'];
+        for (let i = 0; i < 50; i++) {
+            const c = document.createElement('div');
+            c.className = 'confetti-piece';
+            c.style.left = Math.random() * 100 + '%';
+            c.style.top = '-10px';
+            c.style.background = colors[Math.floor(Math.random() * colors.length)];
+            c.style.width = (5 + Math.random() * 8) + 'px';
+            c.style.height = (5 + Math.random() * 8) + 'px';
+            c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            c.style.animationDuration = (2 + Math.random() * 2) + 's';
+            c.style.animationDelay = (Math.random() * 2) + 's';
+            container.appendChild(c);
+        }
+        // текст "Люблю тебя ❤️"
+        const love = document.createElement('div');
+        love.className = 'love-text';
+        love.innerText = 'Люблю тебя ❤️';
+        love.style.position = 'absolute';
+        love.style.bottom = '20%';
+        love.style.left = '0';
+        love.style.right = '0';
+        love.style.textAlign = 'center';
+        love.style.zIndex = '20';
+        love.style.pointerEvents = 'none';
+        container.appendChild(love);
+    }
+
+    // дополнительно: если нажали "погнали" перекидываем на финал или выбор?
+    // по сценарию: кнопка погнали! -> экран 4 (cyber) 
+    // но там уже есть логика, просто дублируем
+    window.goSlide = goSlide;
+    window.selectChoice = selectChoice;
+    window.confirmChoice = confirmChoice;
+    window.finalCelebration = finalCelebration;
+</script>
+</body>
+</html>
